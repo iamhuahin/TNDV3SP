@@ -1,0 +1,32 @@
+{
+  "name": "อพป.จชต. - สืบค้นหมู่บ้าน อพป.",
+  "short_name": "อพป.จชต.",
+  "description": "ระบบสืบค้นหมู่บ้าน อพป. 3 จังหวัดชายแดนภาคใต้ และ 4 อำเภอของจังหวัดสงขลา สร้างและพัฒนาโดย พ.ต.หญิง รัตติกาล ตาเละ และ จ.ส.อ.รัตภูมิ รักทอง",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#E2E7EE",
+  "theme_color": "#102859",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

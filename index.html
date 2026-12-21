@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#102859">
+  <meta name="description" content="ระบบสืบค้นหมู่บ้าน อพป. 3 จังหวัดชายแดนภาคใต้ และ 4 อำเภอของจังหวัดสงขลา">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="อพป.จชต.">
+  <title>อพป.จชต. | ระบบสืบค้นหมู่บ้าน อพป.</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- หน้าต้อนรับ / ติดตั้งแอปลงมือถือ (แสดงทุกครั้งเมื่อเข้าผ่านเบราว์เซอร์และยังไม่ได้ติดตั้ง) -->
+  <div id="installGate" class="install-gate" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="install-card">
+      <div class="install-logo-wrap">
+        <img src="./icon.png" alt="ตราสัญลักษณ์ อพป.จชต." class="install-logo" width="112" height="112">
+      </div>
+
+      <h1 id="installTitle" class="install-title">อพป.จชต.</h1>
+      <p class="install-subtitle">แอปพลิเคชั่นสืบค้นหมู่บ้าน อพป. ในพื้นที่ 3 จังหวัด และ 4 อำเภอของจังหวัดสงขลา</p>
+
+      <div class="developer-credit" aria-label="ผู้สร้างและพัฒนา">
+        <p class="credit-line credit-label">สร้างและพัฒนาโดย</p>
+        <p class="credit-line credit-name">พ.ต.หญิง รัตติกาล ตาเละ</p>
+        <p class="credit-line credit-name">จ.ส.อ.รัตภูมิ รักทอง</p>
+      </div>
+
+      <div id="installGuideBox" class="install-guide-box" hidden></div>
+
+      <div class="install-actions">
+        <button id="btnInstallApp" type="button" class="btn-install-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>ติดตั้งแอปลงมือถือ</span>
+        </button>
+
+        <button id="btnSkipInstall" type="button" class="btn-install-skip">
+          ข้ามไปใช้งานเลย
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- โครงสร้างหลักของแอป -->
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand">
+          <img src="./icon.png" alt="อพป.จชต." class="brand-logo" width="40" height="40">
+          <div class="brand-text">
+            <span class="brand-title">อพป.จชต.</span>
+            <span class="brand-desc">แอปพลิเคชั่นสืบค้นหมู่บ้าน อพป. ในพื้นที่ 3 จังหวัด และ 4 อำเภอของจังหวัดสงขลา</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btnHeaderInstall" type="button" class="icon-btn icon-btn-accent" title="ติดตั้งแอปลงมือถือ" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span class="btn-text">ติดตั้ง</span>
+          </button>
+
+          <button id="btnAbout" type="button" class="icon-btn" aria-label="เกี่ยวกับแอป" title="เกี่ยวกับแอป">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span class="btn-text">ข้อมูลแอป</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- หน้าแรก: โลโก้ -> เมนูจังหวัด 1 คอลัมน์ -> ผู้สร้างและพัฒนาอยู่ล่างสุด -->
+      <section id="homeView" class="home-view" aria-label="หน้าแรก">
+        <div class="home-logo-block">
+          <img src="./icon.png" alt="ตราสัญลักษณ์ อพป.จชต." width="112" height="112">
+        </div>
+
+        <nav class="province-menu" aria-label="เลือกพื้นที่จังหวัด">
+          <button type="button" class="province-tile" data-group="pattani">
+            <span class="province-tile-title">จังหวัดปัตตานี</span>
+            <svg class="province-tile-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+          <button type="button" class="province-tile" data-group="yala">
+            <span class="province-tile-title">จังหวัดยะลา</span>
+            <svg class="province-tile-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+          <button type="button" class="province-tile" data-group="narathiwat">
+            <span class="province-tile-title">จังหวัดนราธิวาส</span>
+            <svg class="province-tile-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+          <button type="button" class="province-tile" data-group="songkhla4">
+            <span class="province-tile-title">4 อำเภอของจังหวัดสงขลา</span>
+            <svg class="province-tile-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </nav>
+
+        <div class="home-credit-block">
+          <p class="credit-line credit-label">สร้างและพัฒนาโดย</p>
+          <p class="credit-line credit-name">พ.ต.หญิง รัตติกาล ตาเละ</p>
+          <p class="credit-line credit-name">จ.ส.อ.รัตภูมิ รักทอง</p>
+        </div>
+      </section>
+
+      <!-- หน้าสืบค้นรายจังหวัด (แสดงเฉพาะจังหวัดที่เลือก ไม่มีแถบจังหวัดอื่น) -->
+      <section id="searchView" class="search-view" aria-label="สืบค้นหมู่บ้าน" hidden>
+        <div class="search-view-bar">
+          <button id="btnBackHome" type="button" class="back-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            <span>หน้าแรก</span>
+          </button>
+          <h2 id="activeProvinceTitle" class="active-province-title">จังหวัดปัตตานี</h2>
+        </div>
+
+        <section class="search-panel" aria-label="ค้นหาและกรองพื้นที่">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              class="search-input"
+              placeholder="พิมพ์ชื่อหมู่บ้าน หมู่ที่ หรือตำบล..."
+              autocomplete="off"
+              enterkeyhint="search"
+              aria-label="ค้นหาหมู่บ้าน"
+            >
+            <button id="btnClearSearch" type="button" class="clear-input-btn" aria-label="ล้างคำค้นหา" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- ตัวกรองอำเภอและตำบล -->
+          <div class="filter-row">
+            <div class="select-wrap">
+              <label for="amphoeSelect" class="select-label">อำเภอ</label>
+              <select id="amphoeSelect" class="filter-select">
+                <option value="">ทุกอำเภอ</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <label for="tambonSelect" class="select-label">ตำบล</label>
+              <select id="tambonSelect" class="filter-select">
+                <option value="">ทุกตำบล</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- แถบสถานะผลลัพธ์ -->
+        <div id="resultsToolbar" class="results-toolbar">
+          <div class="results-summary" id="resultsSummary"></div>
+          <div class="toolbar-actions">
+            <button id="btnResetFilters" type="button" class="text-btn" hidden>ล้างตัวกรอง</button>
+            <button id="btnSortToggle" type="button" class="sort-btn" title="สลับการเรียงลำดับ">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 16 4 4 4-4"/>
+                <path d="M7 20V4"/>
+                <path d="m21 8-4-4-4 4"/>
+                <path d="M17 4v16"/>
+              </svg>
+              <span id="sortLabel">เรียงตามพื้นที่</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- รายการหมู่บ้าน -->
+        <section id="villageList" class="village-list" aria-live="polite"></section>
+
+        <!-- สถานะไม่พบข้อมูล -->
+        <div id="emptyState" class="empty-state" hidden>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <p class="empty-title">ไม่พบหมู่บ้านที่ตรงกับเงื่อนไข</p>
+          <p class="empty-desc">ลองเปลี่ยนคำค้นหา หรือล้างตัวกรองอำเภอ/ตำบล</p>
+          <button id="btnEmptyReset" type="button" class="btn-outline">แสดงหมู่บ้านทั้งหมดในพื้นที่นี้</button>
+        </div>
+
+        <!-- ปุ่มโหลดเพิ่มเติม -->
+        <div id="loadMoreWrap" class="load-more-wrap" hidden>
+          <button id="btnLoadMore" type="button" class="btn-outline">โหลดเพิ่มเติม</button>
+        </div>
+      </section>
+    </main>
+
+    <footer id="appFooter" class="app-footer" hidden>
+      <div class="footer-credit">
+        <p>สร้างและพัฒนาโดย</p>
+        <p>พ.ต.หญิง รัตติกาล ตาเละ</p>
+        <p>จ.ส.อ.รัตภูมิ รักทอง</p>
+      </div>
+      <p class="footer-meta" id="dataStatusMeta">ฐานข้อมูลหมู่บ้าน อพป.จชต.</p>
+    </footer>
+  </div>
+
+  <!-- หน้าต่างรายละเอียด / เกี่ยวกับแอป -->
+  <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="aboutModalTitle" class="modal-title">เกี่ยวกับแอป อพป.จชต.</h2>
+        <button id="btnCloseAbout" type="button" class="modal-close" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="about-hero">
+          <img src="./icon.png" alt="ตราสัญลักษณ์ อพป.จชต." width="64" height="64">
+          <div>
+            <div class="about-name">อพป.จชต.</div>
+            <div class="about-sub">แอปพลิเคชั่นสืบค้นหมู่บ้าน อพป. ในพื้นที่ 3 จังหวัด และ 4 อำเภอของจังหวัดสงขลา</div>
+          </div>
+        </div>
+
+        <div class="about-section">
+          <div class="developer-credit developer-credit-left">
+            <p class="credit-line credit-label">สร้างและพัฒนาโดย</p>
+            <p class="credit-line credit-name">พ.ต.หญิง รัตติกาล ตาเละ</p>
+            <p class="credit-line credit-name">จ.ส.อ.รัตภูมิ รักทอง</p>
+          </div>
+        </div>
+
+        <div class="about-section">
+          <div class="about-stats-grid" id="aboutStatsGrid"></div>
+        </div>
+
+        <div class="about-section about-sync-row">
+          <div>
+            <div class="sync-title">สถานะข้อมูล</div>
+            <div class="sync-desc" id="syncStatusText">ข้อมูลออฟไลน์พร้อมใช้งาน</div>
+          </div>
+          <button id="btnSyncSheet" type="button" class="btn-outline btn-sm">อัปเดตข้อมูล</button>
+        </div>
+
+        <div class="about-section" id="aboutInstallSection">
+          <button id="btnModalInstall" type="button" class="btn-install-primary btn-sm-full">
+            ติดตั้งแอปลงมือถือ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือนสั้นๆ -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
